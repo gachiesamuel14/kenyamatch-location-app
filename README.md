@@ -1,68 +1,52 @@
-# KenyaMatch — Location-based Dating for Kenya
+# KenyaMatch - Location-Based Dating App for Kenya
 
-Connect with people nearby using GPS / county matching. Built for Kenyans.
+A Next.js app for location-based matchmaking focused on Kenya. Users create profiles, share GPS location (or county), discover nearby people, like/match, and chat.
 
-**Stack:** Vite + React + React Router  
-**Hosting:** Netlify (ready)  
-**Next steps:** Supabase (Auth, Postgres + PostGIS, Storage, Realtime chat)
+## Features
+- User auth (Supabase)
+- Profile setup (name, age, bio, county, tribe, religion, interests)
+- GPS location tracking with PostGIS nearby queries
+- Matching algorithm (distance, age, gender, county filters)
+- Real-time chat (Supabase Realtime - extend as needed)
+- Photo uploads (Supabase Storage - add later)
+- Safety/report system (schema ready)
+- Premium/subscriptions (optional, integrate M-Pesa later)
 
-## Features in this MVP
+## Kenya Localization
+- County filters: Nairobi, Mombasa, Kisumu, Kiambu, etc.
+- Tribe, religion, lifestyle modes (student/professional/church)
+- Sheng-friendly UI ready
+- M-Pesa payment integration placeholder
 
-- User profiles (name, age, county, bio, interests)
-- Browser Geolocation + Haversine distance calculation
-- Discover / swipe UI with county + distance filters
-- Full list of 47 Kenyan counties
-- Matches list + basic chat (local state)
-- Safety messaging throughout
-- Mobile-friendly dark UI with Kenya orange accent
+## Tech Stack
+- Frontend: Next.js 16 (App Router) + Tailwind + TypeScript
+- Backend/DB: Supabase (Postgres + PostGIS + Auth + Realtime + Storage)
+- Hosting: Netlify (frontend) + Supabase
 
-## Quick Start (local)
-
-```bash
-npm install
-npm run dev
-```
-
-Open http://localhost:5173
+## Setup
+1. Create a free Supabase project at supabase.com
+2. Run the SQL in `supabase/schema.sql` in the Supabase SQL editor (enable PostGIS)
+3. Get your Project URL and Anon Key
+4. Create `.env.local`:
+   ```
+   NEXT_PUBLIC_SUPABASE_URL=your-url
+   NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
+   ```
+5. `npm install`
+6. `npm run dev`
 
 ## Deploy to Netlify
+- Connect this GitHub repo to Netlify
+- Set the same env vars in Netlify dashboard
+- Deploy (uses netlify.toml with Next.js plugin)
 
-1. Push this repo to GitHub (already done).
-2. Go to [app.netlify.com](https://app.netlify.com) → **Add new site** → **Import an existing project**.
-3. Select this repository.
-4. Build settings are already in `netlify.toml`:
-   - Build command: `npm run build`
-   - Publish directory: `dist`
-5. Deploy. Your site will be live in under a minute.
+## Next Steps
+- Implement full swipe UI
+- Photo upload to Supabase Storage
+- Real-time chat UI
+- Notifications
+- M-Pesa premium features
+- Report/block system UI
+- Filters UI (distance, age, county, tribe)
 
-Optional: set a custom domain later (e.g. kenyamatch.co.ke or your preferred name).
-
-## Adding real backend (recommended next)
-
-1. Create a free project at [supabase.com](https://supabase.com).
-2. Enable Auth (email + Google/Apple if desired).
-3. Create tables: `profiles`, `likes`, `matches`, `messages`.
-4. Add PostGIS extension for real location queries (`ST_DWithin`).
-5. Use Supabase Storage for profile photos.
-6. Use Realtime for live chat.
-7. Add environment variables in Netlify:
-   - `VITE_SUPABASE_URL`
-   - `VITE_SUPABASE_ANON_KEY`
-
-Then replace the mock data and local state with Supabase client calls.
-
-## M-Pesa / Premium (later)
-
-- Integrate Daraja API or a provider like IntaSend / Paystack for M-Pesa STK push.
-- Premium filters, unlimited likes, profile boost, verified badge, etc.
-
-## Safety notes built into the product
-
-- Public-meet reminders
-- Report / block placeholders (wire to backend later)
-- Age 18+ enforcement on profile form
-- Clear messaging about never sending money
-
----
-
-Made for the Kenyan market. Feel free to rebrand (Karibu, Jirani, Pendo Mtaani, etc.).
+MIT License - build something great for Kenya!
